@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_stock_agent" model="res.groups">
+        <field name="name">Stock Agent (Limited Visibility)</field>
+        <field name="category_id" ref="base.module_category_inventory_inventory"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Read-only access to available stock in assigned internal locations only.</field>
+    </record>
+
+    <!-- Record Rule: Only see quants in assigned locations (and their children) -->
+    <record id="rule_stock_quant_agent" model="ir.rule">
+        <field name="name">Stock Quant: Agent Allowed Locations Only</field>
+        <field name="model_id" ref="stock.model_stock_quant"/>
+        <field name="groups" eval="[(4, ref('group_stock_agent'))]"/>
+        <field name="domain_force">[('location_id', 'child_of', user.allowed_location_ids.ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Record Rule: Only see assigned internal locations -->
+    <record id="rule_stock_location_agent" model="ir.rule">
+        <field name="name">Stock Location: Agent Allowed Locations Only</field>
+        <field name="model_id" ref="stock.model_stock_location"/>
+        <field name="groups" eval="[(4, ref('group_stock_agent'))]"/>
+        <field name="domain_force">[('id', 'child_of', user.allowed_location_ids.ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_stock_quant_agent,stock.quant.agent,stock.model_stock_quant,group_stock_agent,1,0,0,0
+access_stock_location_agent,stock.location.agent,stock.model_stock_location,group_stock_agent,1,0,0,0
+access_product_product_agent,product.product.agent,product.model_product_product,group_stock_agent,1,0,0,0
+access_product_template_agent,product.template.agent,product.model_product_template,group_stock_agent,1,0,0,0
